@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seslabs Social Ad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #0f1724;
+      overflow: hidden;
+    }
+    
+    [data-composition-id="seslabs-ad"] {
+      width: 1920px;
+      height: 1080px;
+      position: relative;
+      background: linear-gradient(135deg, #0f1724 0%, #1e3a5f 100%);
+      overflow: hidden;
+    }
+    
+    /* Scene 1: Hook */
+    .scene-1 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px;
+    }
+    
+    .logo {
+      font-size: 120px;
+      font-weight: 700;
+      color: #d4a84b;
+      letter-spacing: -0.02em;
+      margin-bottom: 60px;
+    }
+    
+    .radar-container {
+      width: 400px;
+      height: 400px;
+      position: relative;
+      margin-bottom: 80px;
+    }
+    
+    .radar-svg {
+      width: 100%;
+      height: 100%;
+    }
+    
+    .radar-polygon {
+      fill: rgba(212, 168, 75, 0.2);
+      stroke: #d4a84b;
+      stroke-width: 3;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+    
+    .radar-grid {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 1;
+    }
+    
+    .radar-axis {
+      stroke: rgba(255, 255, 255, 0.15);
+      stroke-width: 1;
+    }
+    
+    .radar-point {
+      fill: #d4a84b;
+      r: 6;
+      opacity: 0;
+    }
+    
+    .hook-text {
+      font-size: 56px;
+      font-weight: 600;
+      color: #f7efde;
+      text-align: center;
+      max-width: 1400px;
+      line-height: 1.2;
+    }
+    
+    /* Scene 2: Value Prop */
+    .scene-2 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .dimensions-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    
+    .dimension-dot {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      opacity: 0;
+    }
+    
+    .dim-1 { background: #2db86e; }
+    .dim-2 { background: #3b9dd9; }
+    .dim-3 { background: #e6b82e; }
+    .dim-4 { background: #f5a623; }
+    .dim-5 { background: #2db86e; }
+    .dim-6 { background: #3b9dd9; }
+    .dim-7 { background: #e6b82e; }
+    
+    .big-number {
+      font-size: 200px;
+      font-weight: 800;
+      color: #d4a84b;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+    
+    .number-label {
+      font-size: 48px;
+      color: #f7efde;
+      margin-bottom: 60px;
+    }
+    
+    .validated {
+      font-size: 32px;
+      color: rgba(247, 239, 222, 0.7);
+    }
+    
+    /* Scene 3: CTA */
+    .scene-3 {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 120px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .score-display {
+      font-size: 180px;
+      font-weight: 800;
+      color: #d4a84b;
+      line-height: 1;
+      margin-bottom: 40px;
+    }
+    
+    .score-label {
+      font-size: 48px;
+      color: #f7efde;
+      margin-bottom: 80px;
+    }
+    
+    .cta-url {
+      font-size: 72px;
+      font-weight: 700;
+      color: #d4a84b;
+      text-decoration: none;
+      padding: 30px 60px;
+      border: 4px solid #d4a84b;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    
+    /* Transition overlays */
+    .wipe-overlay {
+      position: absolute;
+      inset: 0;
+      background: #d4a84b;
+      transform: translateX(-100%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div data-composition-id="seslabs-ad" data-width="1920" data-height="1080">
+    <!-- Scene 1: Hook -->
+    <div class="scene-1" id="scene1">
+      <div class="logo">Seslabs</div>
+      <div class="radar-container">
+        <svg class="radar-svg" viewBox="0 0 400 400">
+          <!-- Grid circles -->
+          <circle cx="200" cy="200" r="50" class="radar-grid"/>
+          <circle cx="200" cy="200" r="100" class="radar-grid"/>
+          <circle cx="200" cy="200" r="150" class="radar-grid"/>
+          
+          <!-- Axes -->
+          <line x1="200" y1="200" x2="200" y2="50" class="radar-axis"/>
+          <line x1="200" y1="200" x2="330" y2="125" class="radar-axis"/>
+          <line x1="200" y1="200" x2="330" y2="275" class="radar-axis"/>
+          <line x1="200" y1="200" x2="200" y2="350" class="radar-axis"/>
+          <line x1="200" y1="200" x2="70" y2="275" class="radar-axis"/>
+          <line x1="200" y1="200" x2="70" y2="125" class="radar-axis"/>
+          <line x1="200" y1="200" x2="200" y2="50" class="radar-axis"/>
+          
+          <!-- Data polygon -->
+          <polygon class="radar-polygon" id="radarPolygon" points="200,80 310,140 310,260 200,320 90,260 90,140 200,80"/>
+          
+          <!-- Data points -->
+          <circle cx="200" cy="80" class="radar-point"/>
+          <circle cx="310" cy="140" class="radar-point"/>
+          <circle cx="310" cy="260" class="radar-point"/>
+          <circle cx="200" cy="320" class="radar-point"/>
+          <circle cx="90" cy="260" class="radar-point"/>
+          <circle cx="90" cy="140" class="radar-point"/>
+          <circle cx="200" cy="80" class="radar-point"/>
+        </svg>
+      </div>
+      <div class="hook-text">Weten waar je organisatie staat met AI?</div>
+    </div>
+    
+    <!-- Scene 2: Value Prop -->
+    <div class="scene-2" id="scene2">
+      <div class="dimensions-row">
+        <div class="dimension-dot dim-1">1</div>
+        <div class="dimension-dot dim-2">2</div>
+        <div class="dimension-dot dim-3">3</div>
+        <div class="dimension-dot dim-4">4</div>
+        <div class="dimension-dot dim-5">5</div>
+        <div class="dimension-dot dim-6">6</div>
+        <div class="dimension-dot dim-7">7</div>
+      </div>
+      <div class="big-number">10</div>
+      <div class="number-label">minuten per medewerker</div>
+      <div class="validated">Gevalideerd bij 20+ bedrijven</div>
+    </div>
+    
+    <!-- Scene 3: CTA -->
+    <div class="scene-3" id="scene3">
+      <div class="score-display" id="scoreDisplay">0/100</div>
+      <div class="score-label">7 dimensies · Actionable insights</div>
+      <div class="cta-url">seslabs.ai</div>
+    </div>
+    
+    <!-- Transition overlay -->
+    <div class="wipe-overlay" id="wipeOverlay"></div>
+  </div>
+  
+  <script>
+    window.__timelines = window.__timelines || {};
+    
+    const tl = gsap.timeline({ paused: true });
+    
+    // Scene 1: Hook (0-3.5s)
+    // Logo fade in
+    tl.from(".logo", { 
+      scale: 0.8, 
+      opacity: 0, 
+      duration: 0.8, 
+      ease: "power3.out" 
+    }, 0.3);
+    
+    // Radar polygon draw
+    tl.to("#radarPolygon", { 
+      strokeDashoffset: 0, 
+      duration: 1.5, 
+      ease: "power2.inOut" 
+    }, 0.8);
+    
+    // Radar points fade in
+    tl.to(".radar-point", { 
+      opacity: 1, 
+      duration: 0.4, 
+      stagger: 0.1, 
+      ease: "power2.out" 
+    }, 1.8);
+    
+    // Hook text
+    tl.from(".hook-text", { 
+      y: 40, 
+      opacity: 0, 
+      duration: 0.7, 
+      ease: "power3.out" 
+    }, 1.5);
+    
+    // Scene 1 exit (wipe transition)
+    tl.to("#wipeOverlay", { 
+      x: "0%", 
+      duration: 0.4, 
+      ease: "power2.inOut" 
+    }, 3.0);
+    
+    tl.set("#scene1", { opacity: 0 });
+    tl.set("#scene2", { opacity: 1, pointerEvents: "auto" });
+    
+    tl.to("#wipeOverlay", { 
+      x: "100%", 
+      duration: 0.4, 
+      ease: "power2.inOut" 
+    }, 3.2);
+    
+    // Scene 2: Value Prop (3.5-7.5s)
+    // Dimension dots stagger in
+    tl.from(".dimension-dot", { 
+      scale: 0, 
+      opacity: 0, 
+      duration: 0.4, 
+      stagger: 0.08, 
+      ease: "back.out(1.7)" 
+    }, 3.6);
+    
+    // Big number pulse in
+    tl.from(".big-number", { 
+      scale: 0.5, 
+      opacity: 0, 
+      duration: 0.6, 
+      ease: "elastic.out(1, 0.5)" 
+    }, 4.2);
+    
+    // Labels
+    tl.from(".number-label", { 
+      y: 30, 
+      opacity: 0, 
+      duration: 0.5, 
+      ease: "power2.out" 
+    }, 4.6);
+    
+    tl.from(".validated", { 
+      y: 20, 
+      opacity: 0, 
+      duration: 0.5, 
+      ease: "power2.out" 
+    }, 4.9);
+    
+    // Scene 2 exit (crossfade)
+    tl.to("#scene2", { 
+      opacity: 0, 
+      duration: 0.4, 
+      ease: "power2.in" 
+    }, 7.0);
+    
+    tl.set("#scene3", { opacity: 1, pointerEvents: "auto" });
+    
+    // Scene 3: CTA (7.5-12s)
+    // Score count up
+    const scoreObj = { value: 0 };
+    tl.to(scoreObj, { 
+      value: 100, 
+      duration: 1.2, 
+      ease: "power2.out",
+      onUpdate: () => {
+        document.getElementById("scoreDisplay").textContent = Math.round(scoreObj.value) + "/100";
+      }
+    }, 7.6);
+    
+    // Score label
+    tl.from(".score-label", { 
+      y: 30, 
+      opacity: 0, 
+      duration: 0.5, 
+      ease: "power2.out" 
+    }, 8.4);
+    
+    // CTA URL with glow
+    tl.from(".cta-url", { 
+      scale: 0.8, 
+      opacity: 0, 
+      duration: 0.6, 
+      ease: "back.out(1.7)" 
+    }, 8.8);
+    
+    // Subtle pulse on CTA
+    tl.to(".cta-url", { 
+      boxShadow: "0 0 40px rgba(212, 168, 75, 0.5)", 
+      duration: 0.8, 
+      yoyo: true, 
+      repeat: 3,
+      ease: "sine.inOut"
+    }, 9.5);
+    
+    window.__timelines["seslabs-ad"] = tl;
+  </script>
+</body>
+</html>
